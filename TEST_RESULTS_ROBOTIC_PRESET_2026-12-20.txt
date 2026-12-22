@@ -1,0 +1,22 @@
+SONIVEX MixAura AT 007 — refinamento do banco robótico
+Data: 20/12/2026
+
+Alterações
+- 5 presets novos na categoria Robótico.
+- Hard Tune passou a respeitar Retune Speed entre 0,1 e 8,0 ms.
+- Preset EXTREMO usa 0,1 ms; outros perfis usam 0,3 / 0,6 / 1,0 / 2,0 ms.
+- Amount 100%, Flex Tune 0%, Humanize 0%, Natural Vibrato 0%.
+- Tracking varia entre 38% e 88% para diferentes condições vocais.
+
+Verificações
+- Build Release do motor DSP: PASS.
+- CTest: 4/4 PASS; 48 presets x 4 sample rates x 2 qualidades.
+- Fuzz: PASS; 120.000 blocos aleatórios, 4.787.235 amostras.
+- Presets únicos e valores dentro dos domínios: PASS.
+- WAV Robótico Extremo PCM24 renderizado: 44,1 kHz, estéreo, 125,790 s.
+- WAV: 0 NaN/Inf, 0 samples clipped, peak 0,635712, RMS 0,055716.
+
+Limitações
+- O teste numérico não substitui escuta crítica nem validação no FL Studio.
+- Escala cromática usada no render porque a tonalidade da música não foi confirmada.
+- O VST3 Windows ainda não foi compilado nesta revisão; JUCE 8.0.4 continua dependência externa.

@@ -1,0 +1,23 @@
+SONIVEX MixAura AT 007 — Auto-Key / Escalas / Robótico
+Data: 20/12/2026
+
+Build Release do motor DSP (MIXAURA_BUILD_PLUGIN=OFF): PASS
+CTest rápido: 6/6 PASS
+- robotic_regression
+- psola_boundary
+- dsp_stress_20000_blocks
+- latency_mode_tests
+- key_detector_tests
+- scale_tests
+
+KeyDetector: 24 tonalidades sintéticas (12 maiores + 12 menores) e silêncio; 0 falhas.
+Scale masks: 13 escalas x 12 raízes = 156 casos; todas as máscaras e exclusões individuais corretas.
+Robotic regression: sinal sintético A3 +35 cents converge para a nota-alvo com Hard Tune 0,1 ms; 0 falhas.
+Fuzz: 120.000 blocos aleatórios / 4.787.235 amostras; PASS.
+
+Limitações comprovadas:
+- No WAV de voz isolada de 125,79 s, Auto-Key não confirmou tonalidade. Evidência ponderada final: ~0,20 s (Low Latency) / ~0,19 s (High Quality).
+- Auto-Key atual acompanha uma linha monofônica de pitch e só estima maior/menor; não é detector polifônico de acordes.
+- Render robótico anterior foi cromático. YIN: desvio mediano 25,52 cents na entrada vs. 23,86 cents na saída (~1,66 cents de melhora), efeito pouco evidente.
+- A suíte extensa engine_tests não foi concluída.
+- VST3/Windows, pluginval e FL Studio não foram compilados/testados nesta revisão.

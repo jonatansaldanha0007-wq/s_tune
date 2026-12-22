@@ -1,0 +1,34 @@
+SONIVEX MIXAURA AT 007 — FONTE ÚNICO COM MODO AO VIVO
+Revisão focada: Auto-Key, escalas e efeito robótico — 20/12/2026
+
+O projeto gera UM plugin VST3, com UM botão que alterna entre:
+- AO VIVO: latência DSP medida ~24,9 ms; notas abaixo de 80,5 Hz passam sem correção.
+- QUALIDADE MÁXIMA: latência DSP medida ~34,9 ms; detecção até 57,5 Hz.
+
+Preservados: motor DSP, 50 presets, controles, 13 opções de escala, 12 notas habilitáveis, interface principal e cliente de licença.
+
+ALTERAÇÕES NESTA REVISÃO:
+- Auto-Key agora inicia desligado por padrão; Key/Scale manual já funciona ao carregar uma nova instância.
+- UI documenta que o Auto-Key atual estima tonalidade maior/menor a partir de linha melódica monofônica; ainda não é detector polifônico de acordes.
+- Adicionado teste sintético para as 24 tonalidades maiores/menores e teste de silêncio sem falsa confirmação.
+- Adicionado teste de máscaras das 13 escalas em todas as 12 raízes (156 casos).
+- Regressão robótica agora mede deslocamento/convergência de A3 +35 cents para a nota-alvo.
+
+VALIDAÇÃO DSP:
+- CTest rápido: 6/6 PASS.
+- KeyDetector: 24 tonalidades sintéticas + silêncio, 0 falhas.
+- Scale masks: 156 casos, 0 falhas.
+- Robotic pitch convergence: PASS.
+- Fuzz isolado: PASS (120.000 blocos, 4.787.235 amostras).
+
+LIMITAÇÕES CONHECIDAS:
+- No WAV de voz isolada de 125,79 s, Auto-Key não confirmou tonalidade; não foi inventada uma escala.
+- Auto-Key atual não analisa acordes/polifonia e só retorna maior/menor. O detector polifônico precisa ser desenvolvido e validado em instrumental/mix.
+- O render robótico anterior foi pouco evidente: YIN indicou desvio mediano de 25,52 cents na entrada e 23,86 cents na saída. O teste sintético confirma convergência do controle, mas não substitui a escuta em voz real.
+- A suíte extensa EngineTests não foi concluída nesta revisão.
+
+NÃO DECLARAR COMO RELEASE VST3 FINAL:
+- O VST3 não foi compilado nesta sessão porque JUCE 8.0.4 não pôde ser obtido pela rede.
+- Não houve build Windows x64, pluginval ou teste no FL Studio nesta revisão.
+
+A workflow .github/workflows/build-windows.yml está incluída para executar build Windows x64, CTest/fuzz e pluginval em runner Windows com acesso à JUCE.

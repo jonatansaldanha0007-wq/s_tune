@@ -1,0 +1,47 @@
+SONIVEX MIXAURA AT 007 — RESULTADOS DA REVISAO DE MODO/LATENCIA
+Data: 20/12/2026
+Build: Release, Linux x86_64, C++17, motor DSP sem JUCE
+
+CONFIGURACAO
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DMIXAURA_BUILD_PLUGIN=OFF -DMIXAURA_ENABLE_SLOW_TESTS=OFF
+cmake --build build --parallel 2
+ctest --test-dir build --output-on-failure
+
+CTEST RAPIDO: 4/4 PASS
+- robotic_regression: PASS
+- psola_boundary: PASS
+- dsp_stress_20000_blocks: PASS
+- latency_mode_tests: PASS
+
+FUZZ EXTENSO (EXECUTADO SEPARADAMENTE): PASS
+- 120.000 blocos DSP aleatorios
+- 4.787.235 amostras processadas
+- 35 presets unicos e dentro dos limites
+- pico absoluto 0.884394
+
+LATENCIA REPORTADA PELO MOTOR
+44.1 kHz: LIVE 24.943 ms; QUALIDADE 34.875 ms
+48 kHz: LIVE 24.958 ms; QUALIDADE 34.875 ms
+88.2 kHz: LIVE 24.898 ms; QUALIDADE 34.830 ms
+96 kHz: LIVE 24.896 ms; QUALIDADE 34.833 ms
+
+POLITICA DE COBERTURA
+- LIVE usa limite de deteccao 80.5 Hz para ficar abaixo de 25 ms.
+- Conteudo abaixo de 80.5 Hz passa sem correcao de pitch no LIVE.
+- QUALIDADE usa limite de 57.5 Hz e maior latencia.
+- Teste dedicado confirmou que 70 Hz e ignorado no LIVE e detectado em QUALIDADE.
+
+RENDERS HARD TUNE — CANAIS ESTEREO PLANARES
+- voz crua: LIVE 3.789/10.835 blocos detectados; QUALIDADE 4.019/10.835.
+- projeto_novo: LIVE 547/690; QUALIDADE 549/690.
+- voz_fina: LIVE 215/381; QUALIDADE 219/381.
+- Amount 100%, Flex 0%, Humanize 0%, Vibrato 0%, Tracking 100%, escala cromatica.
+- Todos os renders: zero NaN/Inf e zero amostras clipadas.
+- Maior degrau de amostra de saida <= maior degrau da entrada nas tres gravacoes.
+- Mediana de desvio ao semitom reduziu nas tres gravacoes; veja LATENCY_MODE_AND_VOICE_RENDER_REPORT.md.
+
+LIMITACOES
+- A tentativa de configurar o plugin VST3 falhou porque JUCE 8.0.4 nao pode ser baixado (DNS/rede indisponivel neste ambiente).
+- Nao houve build Windows x64, pluginval, teste no FL Studio nem validacao com interface de audio.
+- A suite extensa EngineTests nao terminou dentro do limite de execucao; nao declarar aprovada.
+- A workflow Windows foi adicionada em .github/workflows/build-windows.yml para compilar um unico VST3, rodar CTest/fuzz e pluginval quando executada em runner Windows com acesso a JUCE.

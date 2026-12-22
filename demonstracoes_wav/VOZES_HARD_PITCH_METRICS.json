@@ -1,0 +1,50 @@
+{
+  "VOZ_CRUA": {
+    "LIVE": {
+      "valid_frames": 7132,
+      "input_median_abs_cents": 25.581326258385673,
+      "output_median_abs_cents": 22.907550765624052,
+      "input_p90_abs_cents": 45.23507816989316,
+      "output_p90_abs_cents": 44.51877911821981
+    },
+    "QUALIDADE": {
+      "valid_frames": 7134,
+      "input_median_abs_cents": 25.61566807639366,
+      "output_median_abs_cents": 23.44200183449381,
+      "input_p90_abs_cents": 45.23406142033558,
+      "output_p90_abs_cents": 44.52096104482287
+    }
+  },
+  "PROJETO_NOVO": {
+    "LIVE": {
+      "valid_frames": 628,
+      "input_median_abs_cents": 18.11598896715374,
+      "output_median_abs_cents": 8.190818384954923,
+      "input_p90_abs_cents": 42.59440369019345,
+      "output_p90_abs_cents": 37.90993853488709
+    },
+    "QUALIDADE": {
+      "valid_frames": 628,
+      "input_median_abs_cents": 18.11598896715374,
+      "output_median_abs_cents": 10.109630654643809,
+      "input_p90_abs_cents": 42.59440369019345,
+      "output_p90_abs_cents": 40.04719868340894
+    }
+  },
+  "VOZ_FINA": {
+    "LIVE": {
+      "valid_frames": 228,
+      "input_median_abs_cents": 16.322999696818385,
+      "output_median_abs_cents": 3.4751296031963363,
+      "input_p90_abs_cents": 41.80377096117368,
+      "output_p90_abs_cents": 34.038034316340244
+    },
+    "QUALIDADE": {
+      "valid_frames": 228,
+      "input_median_abs_cents": 16.322999696818385,
+      "output_median_abs_cents": 8.083359943918111,
+      "input_p90_abs_cents": 41.56271766766238,
+      "output_p90_abs_cents": 38.132361081230584
+    }
+  }
+}

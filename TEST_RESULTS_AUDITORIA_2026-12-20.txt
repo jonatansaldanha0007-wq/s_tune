@@ -1,0 +1,14 @@
+SONIVEX MIXAURA AT 007 — RESULTADOS 20/12/2026
+
+Ambiente: Linux x86_64 / GCC 14.2.0 / CMake Release / Ninja
+Plugin JUCE: OFF (somente motor DSP e testes)
+
+Configuração: PASS
+Compilação: PASS
+robotic_regression: PASS
+psola_boundary: PASS
+dsp_stress_20000_blocks: PASS
+engine_fuzz_100k: PASS — 120000 blocos, 4787235 amostras, 0 NaN/Inf, pico 0.884394
+CTest -j2: 4/4 PASS
+
+Nota: a suíte lenta exhaustive_engine_tests não foi declarada aprovada. Build Windows VST3, pluginval, FL Studio, licença e A/B comercial Antares/Waves não foram executados nesta sessão.

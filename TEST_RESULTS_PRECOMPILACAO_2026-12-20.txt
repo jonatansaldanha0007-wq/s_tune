@@ -1,0 +1,36 @@
+SONIVEX MIXAURA AT 007 — TESTES DE PRE-COMPILACAO
+Data: 20/12/2026
+Fonte: ZIP enviado nesta conversa, refinado nesta revisao
+
+PRESETS
+- 48 nomes unicos.
+- 48 combinacoes completas de parametros distintas.
+- Categorias: Correcao, Efeito, Estilos, Vibrato e Robótico. A categoria Robótico contém cinco perfis Hard Tune com Retune Speed de 0,1 a 2,0 ms.
+
+DSP
+- Build Release Linux x86_64: PASS.
+- CTest rapido: 4/4 PASS.
+  - robotic_regression: PASS, 48 presets x 4 taxas x 2 qualidades.
+  - psola_boundary: PASS.
+  - dsp_stress_20000_blocks: PASS.
+  - latency_mode_tests: PASS.
+- Fuzz: PASS, 120.000 blocos aleatorios, 4.787.235 amostras, pico 0.884394.
+- engine_tests exaustivo: NAO CONCLUIDO; nao declarar aprovado.
+
+LATENCIA REPORTADA PELO DSP
+44,1 kHz: AO VIVO 24,943 ms; QUALIDADE 34,875 ms.
+48 kHz: AO VIVO 24,958 ms; QUALIDADE 34,875 ms.
+88,2 kHz: AO VIVO 24,898 ms; QUALIDADE 34,830 ms.
+96 kHz: AO VIVO 24,896 ms; QUALIDADE 34,833 ms.
+
+PLUGIN / WINDOWS
+- Configuracao MIXAURA_BUILD_PLUGIN=ON falhou ao baixar JUCE 8.0.4: DNS nao resolveu github.com.
+- Sem build VST3/Standalone, sem pluginval, sem Windows x64 e sem teste FL Studio.
+- Workflow Windows incluida, ainda nao executada.
+
+AUDIO ENVIADO
+- Renders anteriores LIVE/QUALIDADE e novo render ROBÓTICO EXTREMO em PCM24 foram criados e entregues separadamente.
+- Render robótico: zero NaN/Inf, zero amostras clipadas; pico 0.635712; RMS 0.055716.
+- O maior degrau entre amostras do render foi 0.595306, igual ao valor da entrada dentro da precisão float.
+- Métricas não comprovam ausência de artefatos audíveis; escuta e teste no FL Studio continuam obrigatórios.
+- Ver detalhes e limitações em AUDITORIA_PRE_COMPILACAO_2026-12-20.md.

@@ -1,0 +1,4 @@
+build*/
+.cache/
+*.zip
+*.vst3/

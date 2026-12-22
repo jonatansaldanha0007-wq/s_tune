@@ -1,0 +1,9 @@
+CHECK-UP FINAL — 21/12/2026
+Motor DSP Release: compilado.
+CTest: 8/8 PASS.
+Fuzz: 120.000 blocos / 4.787.235 amostras / zero NaN ou Inf.
+50 presets: regressão estrutural e DSP aprovada.
+Auto-Key: testes de 24 tonalidades, nota isolada, silêncio e reset após pausa aprovados.
+Licença: token protegido por Windows DPAPI no código; backend remoto e conta owner não verificados.
+VST3/Windows/FL Studio: ainda precisam passar pelo workflow Windows e teste no host.
+Ver CHECKUP_FINAL_PRE_COMPILACAO_2026-12-21.md para escopo e limites.
