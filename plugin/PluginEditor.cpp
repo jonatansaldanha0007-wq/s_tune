@@ -473,6 +473,8 @@ void AutoTuneEditor::drawGraph(Graphics& g, Rectangle<float> a) {
     g.fillRoundedRectangle(a, 6.0f);
     g.setColour(Colour(0xff405466).withAlpha(0.55f));
     g.drawRoundedRectangle(a.reduced(0.5f), 6.0f, 0.8f);
+    g.setColour(Colour(0xff8edcff).withAlpha(0.16f));
+    g.drawHorizontalLine((int) a.getY() + 1, a.getX() + 7.0f, a.getRight() - 7.0f);
 
     float centre = 0.0f;
     int count = 0;

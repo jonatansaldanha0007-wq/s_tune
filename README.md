@@ -8,7 +8,7 @@ Esta pasta deriva exclusivamente do ZIP de continuação enviado em 17/12/2026.
 - `demonstracoes_wav/`: métricas e relatórios históricos de renders. Os WAVs de demonstração processados são entregues separadamente; não estão embutidos neste ZIP.
 - `RELATORIO_REFINAMENTO_ROBOTICO_2026-12-17.md`: alterações, resultados e limitações.
 
-**Importante:** esta entrega não contém VST3 Windows compilado. `libmixaura_refined.so` é somente biblioteca Linux de teste do motor DSP.
+**Importante:** o build local `MIXAURA_BUILD_PLUGIN=OFF` gera somente os testes offline do motor DSP; ele não é um plugin instalável.
 
 Para compilar e testar o motor DSP sem JUCE ou conexão com a internet:
 
@@ -20,7 +20,7 @@ ctest --test-dir build --output-on-failure
 
 Para compilar o plugin JUCE VST3/Standalone, mantenha `MIXAURA_BUILD_PLUGIN=ON` (padrão) e disponibilize JUCE 8.0.4 localmente por `-DJUCE_DIR=/caminho/JUCE` ou permita o download pelo CMake.
 
-A bateria extensa `EngineTests` e o fuzz demorado podem ser registrados no CTest com `-DMIXAURA_ENABLE_SLOW_TESTS=ON`; eles não fazem parte do CTest rápido. O workflow Windows executa o fuzz separadamente. Veja `RELATORIO_AUDITORIA_FINAL_2026-12-17.md` e `tests/RESULTADOS_CTEST_2026-12-17.txt` para os resultados e limitações desta revisão.
+A bateria extensa `EngineTests` e o fuzz demorado podem ser registrados no CTest com `-DMIXAURA_ENABLE_SLOW_TESTS=ON`; eles não fazem parte do CTest rápido. `pitch_detector_regression` cobre sinais harmônicos sustentados, vibrato e mudança de timbre, transições rápidas sob os limiares de tracking Natural/Hard e ruído de baixa confiança. São sinais sintéticos reproduzíveis, não substituem a validação auditiva com voz real. O workflow Windows executa o fuzz separadamente. Veja `RELATORIO_AUDITORIA_FINAL_2026-12-17.md` e `tests/RESULTADOS_CTEST_2026-12-17.txt` para os resultados históricos e limitações.
 
 O Auto-Key atual estima tonalidade maior/menor a partir de uma linha melodica predominante; nao e ainda um detector polifonico de acordes como o Antares Auto-Key 2. Para evitar que o plugin fique silenciosamente sem corrigir, Auto-Key inicia desligado: escolha Key/Scale manualmente ou ative a deteccao e confirme o resultado. O detector so confirma quando ha evidencia suficiente; voz isolada com notas curtas, ruído ou pouca variedade melodica pode nao produzir resultado.
 
