@@ -26,7 +26,7 @@ void TuneEngine::prepare(double sampleRate, QualityMode q) {
     for (auto& s : shifters) s.allocate(nextPow2(cap * 8), cap);
     keyDetector.prepare(sr);
     fastCoef = coefForMs(5.0f);
-    periodCoef = coefForMs(2.0f);
+    periodCoef = coefForMs(params.mode == CorrectionMode::Natural ? 8.0f : 3.0f);
     bypassCoef = coefForMs(20.0f);
     setQuality(q);
 }
@@ -98,26 +98,29 @@ void TuneEngine::analyseHop() {
     PitchDetector::Result r;
     if (fifoW - 1 - delayHops >= 0) r = fifo[(size_t) ((fifoW - 1 - delayHops) % kFifo)];
 
-    if (quality == QualityMode::HighQuality) { // mediana de 3 periodos: remove outliers isolados
-        if (r.voiced) {
-            medianBuf[(size_t) (medianCount % 3)] = r.periodSamples;
-            ++medianCount;
-            if (medianCount >= 3) {
-                auto m = medianBuf;
-                std::sort(m.begin(), m.end());
-                r.periodSamples = m[1];
-                r.frequency = (float) (sr / m[1]);
-            }
-        } else medianCount = 0;
-    }
+    // The median also runs in LOW LATENCY: isolated octave candidates and
+    // brief confidence outliers must not pull the PSOLA grain period.
+    if (r.voiced) {
+        medianBuf[(size_t) (medianCount % 3)] = r.periodSamples;
+        ++medianCount;
+        if (medianCount >= 3) {
+            auto m = medianBuf;
+            std::sort(m.begin(), m.end());
+            r.periodSamples = m[1];
+            r.frequency = (float) (sr / m[1]);
+        }
+    } else medianCount = 0;
     applyControl(r);
 }
 
 void TuneEngine::applyControl(const PitchDetector::Result& r) {
     const float hopSec = (float) hop / (float) sr;
     const bool hard = params.mode == CorrectionMode::HardTune;
+    const float confidenceGate = std::clamp(0.72f - 0.20f * params.tracking,
+                                            0.52f, 0.72f);
+    const bool reliablePitch = r.voiced && r.confidence >= confidenceGate;
 
-    if (r.voiced && r.frequency > 0.0f) {
+    if (reliablePitch && r.frequency > 0.0f) {
         const float m = 69.0f + 12.0f * std::log2(r.frequency / 440.0f);
         // Centro tonal lento no modo Natural (~3 Hz) evita que o filtro siga
         // vibrato de 4-7 Hz; Hard Tune usa resposta mais rapida (~18 Hz) para
@@ -154,6 +157,7 @@ void TuneEngine::applyControl(const PitchDetector::Result& r) {
             retuneCoef = coefForMs(std::max(retune, 0.1f));
         }
         targetPeriod = r.periodSamples;
+        periodCoef = coefForMs(hard ? 3.0f : 8.0f);
         telemetry.inputMidi.store(m);
         telemetry.targetMidi.store((float) currentTarget);
         telemetry.voiced.store(true);

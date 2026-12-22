@@ -28,9 +28,9 @@ struct PresetDef {
 inline constexpr std::array<PresetDef, 50> kPresets { {
     // Todos os presets mantem correção audível. Os nomes e a ordem são preservados.
     // Retune em ms; amount/flex/humanize/vibrato/tracking em %.
-    { "Auto-Tune Natural",             "Correcao",  8.0f, 100.0f, 12.0f,  5.0f, 25.0f, 70.0f, 0 },
-    { "Auto-Tune Voz Natural",         "Correcao",  7.0f, 100.0f, 10.0f,  5.0f, 25.0f, 75.0f, 0 },
-    { "Auto-Tune Suave",               "Correcao",  6.0f, 100.0f,  8.0f,  4.0f, 22.0f, 70.0f, 0 },
+    { "Auto-Tune Natural",             "Correcao",  8.0f, 100.0f, 12.0f,  5.0f, 25.0f, 58.0f, 0 },
+    { "Auto-Tune Voz Natural",         "Correcao",  7.0f, 100.0f, 10.0f,  5.0f, 25.0f, 60.0f, 0 },
+    { "Auto-Tune Suave",               "Correcao",  6.0f, 100.0f,  8.0f,  4.0f, 22.0f, 58.0f, 0 },
     { "Auto-Tune Equilibrado",         "Correcao",  5.0f, 100.0f,  6.0f,  3.0f, 18.0f, 60.0f, 0 },
     { "Auto-Tune Vocal Profissional",  "Correcao",  5.0f, 100.0f,  6.0f,  3.0f, 18.0f, 65.0f, 0 },
     { "Auto-Tune Forte",               "Correcao",  2.5f, 100.0f,  3.0f,  1.0f, 12.0f, 50.0f, 0 },

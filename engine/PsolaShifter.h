@@ -51,6 +51,7 @@ public:
             generation = 1;
         }
         w = 0; nextSynth = 0.0; anaMark = 0.0; lastDry = 0.0f;
+        ratioSlow = 1.0f;
     }
 
     // Sinal original atrasado exatamente pela latencia (para bypass alinhado).
@@ -63,6 +64,8 @@ public:
         const int64_t t = w - latency; // instante de saida
         const int T = std::clamp((int) std::lround(periodSamples), 16, maxT);
         const float invT = 1.0f / (float) T;
+        ratioSlow += (std::clamp(ratio, 0.5f, 2.0f) - ratioSlow) * kRatioSmooth;
+        const float synthesisRatio = std::clamp(ratioSlow, 0.5f, 2.0f);
 
         while (nextSynth <= (double) (t + T)) {
             // Marca de analise = ultima marca <= marca de sintese (permite latencia 2T).
@@ -94,7 +97,7 @@ public:
                 acc[si] += sample * wv;
                 wsum[si] += wv;
             }
-            nextSynth += (double) T / (double) ratio;
+            nextSynth += (double) T / (double) synthesisRatio;
         }
 
         const size_t ri = (size_t) (t & mask);
@@ -119,6 +122,7 @@ public:
 
 private:
     static constexpr int kWindowSize = 4096;
+    static constexpr float kRatioSmooth = 0.0025f;
     std::vector<float> in, acc, wsum, window;
     std::vector<uint32_t> inEpoch, slotEpoch;
     uint32_t generation = 0;
@@ -126,6 +130,7 @@ private:
     int64_t mask = 0, w = 0;
     double nextSynth = 0.0, anaMark = 0.0;
     float lastDry = 0.0f;
+    float ratioSlow = 1.0f;
 };
 
 } // namespace mixaura
